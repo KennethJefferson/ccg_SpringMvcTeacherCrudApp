@@ -1,0 +1,123 @@
+/*
+ * Custom CSS styles for Teacher Directory Application
+ * Used alongside Bootstrap for additional customization
+ *
+ * CSS files in Spring Boot go under: src/main/resources/static/
+ * Reference in Thymeleaf: th:href="@{/css/style.css}"
+ */
+
+/* ==================== GENERAL STYLES ==================== */
+
+body {
+    background-color: #f5f5f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ==================== HEADER STYLES ==================== */
+
+.page-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px 0;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.page-header h1 {
+    font-weight: 300;
+    margin: 0;
+}
+
+/* ==================== TABLE STYLES ==================== */
+
+.table-container {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.table thead th {
+    background-color: #343a40;
+    color: white;
+    border: none;
+    font-weight: 500;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* ==================== BUTTON STYLES ==================== */
+
+.btn-add {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+    padding: 10px 25px;
+    font-weight: 500;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+}
+
+.btn-action {
+    margin: 2px;
+    min-width: 80px;
+}
+
+/* ==================== FORM STYLES ==================== */
+
+.form-container {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-container .form-label {
+    font-weight: 500;
+    color: #495057;
+}
+
+.form-container .form-control {
+    border-radius: 5px;
+    border: 1px solid #ced4da;
+    padding: 10px 15px;
+}
+
+.form-container .form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+/* ==================== ALERT STYLES ==================== */
+
+.alert-custom {
+    border-radius: 5px;
+    border: none;
+}
+
+/* ==================== FOOTER STYLES ==================== */
+
+.footer {
+    background-color: #343a40;
+    color: #adb5bd;
+    padding: 20px 0;
+    margin-top: 50px;
+    text-align: center;
+}
+
+.footer a {
+    color: #667eea;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #764ba2;
+}

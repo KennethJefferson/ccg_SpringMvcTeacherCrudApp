@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<!--
+    Thymeleaf form template for adding and updating teachers
+
+    File Location: src/main/resources/templates/teachers/teacher-form.html
+
+    This template handles BOTH:
+    - Adding new teachers (when teacher.id = 0)
+    - Updating existing teachers (when teacher.id > 0)
+
+    Data Binding Process:
+    1. When form LOADS (GET request):
+       - Spring passes Teacher object in model (empty for add, populated for update)
+       - Thymeleaf calls getter methods to populate form fields
+       - getFirstName(), getLastName(), getEmail() fill input values
+
+    2. When form SUBMITS (POST request):
+       - Browser sends form data to /teachers/save
+       - Spring creates new Teacher object
+       - Calls setter methods with form values
+       - setFirstName(), setLastName(), setEmail()
+       - Controller receives populated Teacher object
+
+    Key Thymeleaf Features Used:
+    - th:object  - Binds form to model attribute (teacher object)
+    - th:field   - Two-way data binding for form inputs
+    - th:action  - Form submission URL
+    - *{...}     - Selection expression (shortcut for ${teacher.fieldName})
+
+    Hidden Field Pattern:
+    - Hidden field for 'id' is critical for update functionality
+    - When id=0: Service creates new record
+    - When id>0: Service updates existing record
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Form</title>
+
+    <!-- Bootstrap CSS from CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>Teacher Form</h1>
+            <p class="mb-0">Add or update teacher information</p>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="container">
+
+        <!-- Form Container with Custom Styling -->
+        <div class="form-container">
+
+            <!--
+                Form Title - Changes based on whether adding or updating
+
+                Uses Thymeleaf conditional expression:
+                ${teacher.id == 0} ? 'Add' : 'Update'
+
+                If id is 0 (new teacher), shows "Add Teacher"
+                If id > 0 (existing teacher), shows "Update Teacher"
+            -->
+            <h3 class="text-center mb-4"
+                th:text="${teacher.id == 0} ? 'Add New Teacher' : 'Update Teacher'">
+                Teacher Form
+            </h3>
+
+            <!--
+                Teacher Form
+
+                th:action="@{/teachers/save}"
+                - Form submits to /teachers/save endpoint
+                - @{} generates context-aware URL
+
+                th:object="${teacher}"
+                - Binds this form to the 'teacher' model attribute
+                - All th:field references use this object
+                - ${teacher} refers to model.addAttribute("teacher", teacher)
+
+                method="POST"
+                - Uses POST method for form submission
+                - Controller handles with @PostMapping("/save")
+            -->
+            <form th:action="@{/teachers/save}"
+                  th:object="${teacher}"
+                  method="POST">
+
+                <!--
+                    Hidden Field for Teacher ID
+
+                    CRITICAL for update functionality!
+
+                    th:field="*{id}" is shortcut for th:field="${teacher.id}"
+
+                    When loading form for UPDATE:
+                    - Thymeleaf calls teacher.getId()
+                    - Populates hidden input with existing ID (e.g., 5)
+
+                    When form SUBMITS:
+                    - ID is included in POST data
+                    - Spring calls teacher.setId(5)
+                    - Service recognizes id>0 and performs UPDATE
+
+                    For NEW teacher:
+                    - ID starts as 0 (default int value)
+                    - Service recognizes id=0 and performs INSERT
+                -->
+                <input type="hidden" th:field="*{id}">
+
+                <!-- First Name Field -->
+                <div class="mb-3">
+                    <!--
+                        Label with 'for' attribute for accessibility
+                        Links to input via matching id
+                    -->
+                    <label for="firstName" class="form-label">First Name</label>
+
+                    <!--
+                        Input Field with Data Binding
+
+                        th:field="*{firstName}"
+
+                        This is equivalent to:
+                        id="firstName"
+                        name="firstName"
+                        value="${teacher.firstName}"
+
+                        On LOAD: Calls teacher.getFirstName() to populate value
+                        On SUBMIT: Spring calls teacher.setFirstName(inputValue)
+
+                        *{firstName} is selection syntax - shortcut for ${teacher.firstName}
+                        Only works inside a form with th:object defined
+                    -->
+                    <input type="text"
+                           th:field="*{firstName}"
+                           class="form-control"
+                           placeholder="Enter first name"
+                           required>
+                </div>
+
+                <!-- Last Name Field -->
+                <div class="mb-3">
+                    <label for="lastName" class="form-label">Last Name</label>
+
+                    <!--
+                        th:field="*{lastName}"
+
+                        On LOAD: Calls teacher.getLastName()
+                        On SUBMIT: Calls teacher.setLastName(value)
+                    -->
+                    <input type="text"
+                           th:field="*{lastName}"
+                           class="form-control"
+                           placeholder="Enter last name"
+                           required>
+                </div>
+
+                <!-- Email Field -->
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+
+                    <!--
+                        th:field="*{email}"
+
+                        type="email" provides browser validation for email format
+
+                        On LOAD: Calls teacher.getEmail()
+                        On SUBMIT: Calls teacher.setEmail(value)
+                    -->
+                    <input type="email"
+                           th:field="*{email}"
+                           class="form-control"
+                           placeholder="Enter email address"
+                           required>
+                </div>
+
+                <!-- Form Buttons -->
+                <div class="d-flex justify-content-between mt-4">
+
+                    <!--
+                        Cancel Button
+
+                        Links back to teacher list without saving
+                        btn-secondary provides gray styling
+                    -->
+                    <a th:href="@{/teachers/list}" class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                    <!--
+                        Save Button
+
+                        type="submit" triggers form submission
+                        Form data is POSTed to /teachers/save
+
+                        Button text changes based on operation:
+                        - "Save" for new teacher (id == 0)
+                        - "Update" for existing teacher (id > 0)
+                    -->
+                    <button type="submit" class="btn btn-primary"
+                            th:text="${teacher.id == 0} ? 'Save' : 'Update'">
+                        Save
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="text-center mt-4 mb-4">
+            <a th:href="@{/teachers/list}" class="btn btn-outline-secondary">
+                Back to Teacher List
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="container">
+            <p class="mb-0">Teacher Directory Application - Spring Boot + Thymeleaf + Bootstrap</p>
+            <p class="mb-0"><small>MVC Architecture with Spring Data JPA</small></p>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

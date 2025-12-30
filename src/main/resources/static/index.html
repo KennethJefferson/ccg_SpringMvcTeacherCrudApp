@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+    Static index.html - Landing page that redirects to the Teacher Directory
+
+    File Location: src/main/resources/static/index.html
+
+    This page serves as the application entry point:
+    - When users visit http://localhost:8080/ they land here
+    - Automatically redirects to /teachers/list using meta refresh
+    - Provides manual link fallback if redirect fails
+
+    Meta Refresh Technique:
+    - content="0" means redirect immediately (0 second delay)
+    - URL='/teachers/list' is the redirect target
+    - This is a simple client-side redirect approach
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Directory - Welcome</title>
+
+    <!-- Meta Refresh Redirect - Redirects immediately to /teachers/list -->
+    <meta http-equiv="refresh" content="0; URL='/teachers/list'" />
+
+    <!-- Minimal styling for the redirect page -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        h1 { font-weight: 300; margin-bottom: 20px; }
+        a { color: #ffd700; text-decoration: none; font-weight: 500; }
+        a:hover { text-decoration: underline; }
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid white;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Teacher Directory</h1>
+        <div class="spinner"></div>
+        <p>Redirecting to Teacher List...</p>
+        <p>
+            If you are not redirected automatically,
+            <a href="/teachers/list">click here</a>.
+        </p>
+    </div>
+</body>
+</html>
